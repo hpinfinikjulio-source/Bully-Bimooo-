@@ -33,7 +33,7 @@ body {
 
 /* NEW: Style for the toggled background */
 body.bimooo-background {
-    background-image: url('/bimooo_pattern_char.png');
+    background-image: url('./bimooo_pattern_char.png');
     background-repeat: repeat;
     background-color: #add8e6; /* A nice light blue fallback */
 }

@@ -2483,7 +2483,7 @@ function handleRickrollState(isRickrolling, wasRickrolling) {
         const positions = room.roomState.rickrollGifPositions || [];
         positions.forEach(pos => {
             const gif = document.createElement('img');
-            gif.src = '/rickroll.gif';
+            gif.src = './rickroll.gif';
             gif.className = 'rickroll-gif';
             gif.style.top = pos.top;
             gif.style.left = pos.left;
