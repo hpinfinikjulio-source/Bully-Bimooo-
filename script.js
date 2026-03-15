@@ -12,11 +12,11 @@ let adminUserRecords = [];
 let creatorUser = null; // Store creator info
 
 const faceMap = [
-    { threshold: 0, image: '/BimoooFaceHappy.png' },
-    { threshold: 2, image: '/BimoooFaceSad1.png' },
-    { threshold: 4, image: '/BimoooFaceSad2.png' },
-    { threshold: 6, image: '/BimoooFaceSad3.png' },
-    { threshold: 8, image: '/BimoooFaceSadTears.png' }
+    { threshold: 0, image: './BimoooFaceHappy.png' },
+    { threshold: 2, image: './BimoooFaceSad1.png' },
+    { threshold: 4, image: './BimoooFaceSad2.png' },
+    { threshold: 6, image: './BimoooFaceSad3.png' },
+    { threshold: 8, image: './BimoooFaceSadTears.png' }
 ];
 
 let myClientId; // To store the current client's ID
@@ -66,7 +66,7 @@ function initAudioContext() {
 async function loadRickrollAudio() {
     if (rickrollAudioBuffer || !audioContext) return;
     try {
-        const response = await fetch('/Rick Astley - Never Gonna Give You Up (Official Music Video) [ ezmp3.cc ].mp3');
+        const response = await fetch('./Rick Astley - Never Gonna Give You Up (Official Music Video) [ ezmp3.cc ].mp3');
         const arrayBuffer = await response.arrayBuffer();
         rickrollAudioBuffer = await audioContext.decodeAudioData(arrayBuffer);
         console.log("Rickroll audio loaded successfully.");
@@ -262,7 +262,7 @@ function updateBimoooFace() {
         insanityMeter.classList.add('hidden');
     }
 
-    let newFaceSrc = '/BimoooFaceHappy.png'; // Default to happy
+    let newFaceSrc = './BimoooFaceHappy.png'; // Default to happy
 
     // Find the appropriate face based on sadness level thresholds
     for (let i = faceMap.length - 1; i >= 0; i--) {
@@ -275,23 +275,23 @@ function updateBimoooFace() {
 
     // Update the star based on its status.
     if (isStarDead) {
-        starElement.src = '/BimoooStarDead.png';
+        starElement.src = './BimoooStarDead.png';
         starElement.classList.remove('floating-star');
         // Instantly make Bimooo sad if the star is dead, regardless of sadness level
         if (currentSadnessLevel < maxSadnessLevel) {
-             faceElement.src = '/BimoooFaceSadTears.png';
+             faceElement.src = './BimoooFaceSadTears.png';
         }
     } else if (isStarKicked) {
         // Star is kicked but not dead, make Bimooo look sad
         if (currentSadnessLevel < faceMap[2].threshold) { // Sad face 2 threshold
-            faceElement.src = '/BimoooFaceSad2.png';
+            faceElement.src = './BimoooFaceSad2.png';
         }
     } else {
         starElement.classList.add('floating-star');
         if (currentSadnessLevel > 0) {
-            starElement.src = '/BimoooStarSad.png';
+            starElement.src = './BimoooStarSad.png';
         } else {
-            starElement.src = '/BimoooStarHappy.png';
+            starElement.src = './BimoooStarHappy.png';
         }
     }
 }
